@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Fonts */
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-editorial: 'Fraunces', Georgia, serif;
+
+    /* Brand Colors */
+    --color-pink: #F49AC1;
+    --color-pink-dark: #D86B9A;
+    --color-espresso: #1F1B1E;
+    --color-cream: #FFF9FB;
+    --color-latte: #FCEBF2;
+    --color-ink: #1F1B1E;
+    --color-muted: #6B5E66;
+    --color-border-pink: rgba(216, 107, 154, 0.22);
+}
+
+@layer base {
+    body {
+        @apply font-sans bg-cream text-ink;
+    }
+    h1, h2, h3 {
+        font-family: var(--font-display);
+        @apply tracking-tight;
+    }
+}
+
+@layer utilities {
+    .font-editorial {
+        font-family: var(--font-editorial);
+        font-style: italic;
+    }
+    .animate-marquee {
+        animation: marqueeScroll 28s linear infinite;
+    }
+    .bg-espresso-95 {
+        background-color: rgba(31, 27, 30, 0.95);
+    }
+}
+
+@keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
