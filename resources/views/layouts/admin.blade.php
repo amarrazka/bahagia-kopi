@@ -57,6 +57,9 @@
                         <i class="bi bi-receipt-cutoff me-2"></i> Pesanan
                     </a>
                 </li>
+
+                {{-- Menu di bawah hanya untuk Admin --}}
+                @if(auth()->user()->isAdmin())
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admin.menus.*') ? 'active' : '' }}" href="{{ route('admin.menus.index') }}">
                         <i class="bi bi-cup-straw me-2"></i> Daftar Menu
@@ -72,6 +75,12 @@
                         <i class="bi bi-people me-2"></i> Pelanggan
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                        <i class="bi bi-shield-person me-2"></i> Pengguna
+                    </a>
+                </li>
+                @endif
             </ul>
 
             <hr class="border-secondary my-4">
@@ -94,6 +103,11 @@
                 <h1 class="h4 mb-0 fw-bold">@yield('page-title', 'Dashboard')</h1>
                 <div class="text-muted small">
                     <i class="bi bi-person-circle me-1"></i> {{ auth()->user()->name }}
+                    @if(auth()->user()->isAdmin())
+                        <span class="badge bg-danger ms-1" style="font-size:10px;">Admin</span>
+                    @else
+                        <span class="badge bg-info text-dark ms-1" style="font-size:10px;">Barista</span>
+                    @endif
                 </div>
             </div>
 

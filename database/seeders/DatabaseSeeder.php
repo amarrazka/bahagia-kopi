@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin Bahagia Kopi',
                 'password' => Hash::make('password'),
+                'role' => 'admin',
             ]
         );
 
@@ -29,6 +30,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Barista Bahagia',
                 'password' => Hash::make('password'),
+                'role' => 'worker',
             ]
         );
 

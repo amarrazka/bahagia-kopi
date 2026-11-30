@@ -68,14 +68,14 @@
                     {{-- Category Filter Pills --}}
                     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
                         <button type="button"
-                                class="pill-filter js-cat-tab active text-xs font-semibold px-3 py-1.5 rounded-full border border-pink bg-pink text-espresso transition-all"
+                                class="pill-filter js-cat-tab active text-xs font-semibold px-3 py-1.5 rounded-full border transition-all"
                                 data-category="all">
                             Semua
                         </button>
                         @foreach ($categories as $cat)
                             @if ($cat->menus->isNotEmpty())
                             <button type="button"
-                                    class="pill-filter js-cat-tab text-xs font-semibold px-3 py-1.5 rounded-full border border-pink/30 text-muted hover:border-pink hover:text-espresso transition-all"
+                                    class="pill-filter js-cat-tab text-xs font-semibold px-3 py-1.5 rounded-full border transition-all"
                                     data-category="{{ $cat->slug }}">
                                 {{ $cat->name }}
                             </button>
@@ -151,16 +151,16 @@
                         <p class="text-xs mt-1">Klik <strong>Tambah</strong> pada menu di kiri</p>
                     </div>
 
-                    {{-- Cart Items --}}
-                    <div id="cartItemsList" class="grid gap-2 mb-3 max-h-56 overflow-y-auto pr-1 hidden-scrollbar"></div>
-                    <div id="cartHiddenInputs"></div>
-
                     {{-- Order Form --}}
                     <form id="publicOrderForm"
                           action="{{ route('orders.public.store') }}"
                           method="POST"
                           class="hidden flex-col gap-3">
                         @csrf
+
+                        {{-- Cart Items --}}
+                        <div id="cartItemsList" class="grid gap-2 max-h-56 overflow-y-auto pr-1 hidden-scrollbar"></div>
+                        <div id="cartHiddenInputs"></div>
 
                         {{-- Total --}}
                         <div class="flex items-center justify-between bg-latte rounded-xl px-4 py-3">
@@ -269,7 +269,16 @@
     .hidden-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .hidden-scrollbar::-webkit-scrollbar-thumb { background: #F49AC1; border-radius: 4px; }
 
-    /* Active filter pill */
+    /* Filter pills */
+    .pill-filter {
+        border-color: rgba(216, 107, 154, 0.3);
+        color: #6B5E66;
+        background-color: #FFFFFF;
+    }
+    .pill-filter:hover {
+        border-color: #F49AC1;
+        color: #1F1B1E;
+    }
     .pill-filter.active {
         background-color: #F49AC1;
         border-color: #F49AC1;
@@ -348,6 +357,7 @@
 
         const hasItems = totalQty > 0;
         els.emptyState.classList.toggle('hidden', hasItems);
+        els.itemsList.classList.toggle('hidden', !hasItems);
         els.clearBtn.classList.toggle('hidden', !hasItems);
         els.form.classList.toggle('hidden', !hasItems);
         els.form.classList.toggle('flex', hasItems);
