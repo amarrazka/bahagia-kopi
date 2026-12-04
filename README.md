@@ -34,7 +34,7 @@ Aplikasi web berbasis **Laravel 12** untuk mengelola katalog menu, kategori, pel
 
 1. Clone repository ini:
    ```bash
-   git clone https://github.com/amharrazka/bahagia-kopi.git
+[   git clone https://github.com/amharrazka/bahagia-kopi.git](https://github.com/amarrazka/bahagia-kopi.git)
    cd bahagia-kopi
    ```
 2. Install dependensi PHP & JavaScript:
