@@ -3,61 +3,78 @@
 @section('title', 'Login Staff — Bahagia Kopi')
 
 @section('content')
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card border-0 shadow-sm rounded-4 p-4">
-                <div class="text-center mb-4">
-                    <i class="bi bi-cup-hot-fill text-kopi fs-1"></i>
-                    <h3 class="fw-bold mt-2">Login Staff Bahagia Kopi</h3>
-                    <p class="text-muted small">Masuk untuk mengelola menu, kategori, pelanggan, dan pesanan.</p>
+<section class="min-h-[calc(100vh-160px)] flex items-center justify-center py-12 px-4 sm:px-6">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-3xl shadow-xl border border-pink/25 p-7 sm:p-9">
+            <div class="text-center mb-7">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-latte text-pink-dark text-2xl mb-3 shadow-sm">
+                    <i class="bi bi-cup-hot-fill"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-ink tracking-tight">Login Staff Bahagia Kopi</h1>
+                <p class="text-sm text-muted mt-1">Masuk untuk mengelola pesanan, menu, dan operasional kafe.</p>
+            </div>
+
+            @if (session('success'))
+                <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-ink mb-1.5">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
+                           placeholder="nama@bahagiakopi.id"
+                           class="w-full rounded-xl border px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition @error('email') border-rose-500 @else border-pink/30 @enderror">
+                    @error('email')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                @if (session('success'))
-                    <div class="alert alert-success small">{{ session('success') }}</div>
-                @endif
-
-                <form method="POST" action="{{ route('login.attempt') }}">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}"
-                               class="form-control @error('email') is-invalid @enderror" required autofocus>
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" id="password" name="password"
-                               class="form-control @error('password') is-invalid @enderror" required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                        <label class="form-check-label small" for="remember">Ingat saya</label>
-                    </div>
-
-                    <button type="submit" class="btn btn-kopi w-100 fw-semibold py-2">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
-                    </button>
-                </form>
-
-                <div class="alert alert-light border small mt-4 mb-0">
-                    <strong>Akun Demo (Seeder):</strong><br>
-                    Email: <code>admin@bahagiakopi.id</code><br>
-                    Password: <code>password</code>
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-ink mb-1.5">Password</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="Masukkan password"
+                           class="w-full rounded-xl border px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition @error('password') border-rose-500 @else border-pink/30 @enderror">
+                    @error('password')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                <div class="text-center mt-3 small">
-                    Belum punya akun staff? <a href="{{ route('register') }}" class="text-kopi fw-semibold">Daftar di sini</a>
+                <div class="flex items-center justify-between pt-1">
+                    <label for="remember" class="inline-flex items-center gap-2 text-sm text-muted cursor-pointer select-none">
+                        <input type="checkbox" id="remember" name="remember"
+                               class="w-4 h-4 rounded border-pink/40 text-pink-dark focus:ring-pink">
+                        <span>Ingat saya</span>
+                    </label>
+                </div>
+
+                <button type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-espresso hover:bg-pink-dark text-white font-semibold text-sm py-3 px-4 shadow-md transition cursor-pointer">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Masuk ke Dashboard</span>
+                </button>
+            </form>
+
+            <div class="mt-6 rounded-2xl bg-latte/70 border border-pink/25 p-4 text-xs text-ink space-y-1.5">
+                <div class="font-bold text-pink-dark uppercase tracking-wider text-[11px]">Akun Demo (Seeder)</div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span><strong>Admin:</strong> <code class="bg-white px-1.5 py-0.5 rounded border border-pink/20">admin@bahagiakopi.id</code></span>
+                    <span>Pass: <code class="bg-white px-1.5 py-0.5 rounded border border-pink/20">password</code></span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <span><strong>Barista:</strong> <code class="bg-white px-1.5 py-0.5 rounded border border-pink/20">barista@bahagiakopi.id</code></span>
+                    <span>Pass: <code class="bg-white px-1.5 py-0.5 rounded border border-pink/20">password</code></span>
                 </div>
             </div>
+
+            <p class="text-center text-sm text-muted mt-5">
+                Belum punya akun staff?
+                <a href="{{ route('register') }}" class="font-semibold text-pink-dark hover:underline">Daftar di sini</a>
+            </p>
         </div>
     </div>
-</div>
+</section>
 @endsection

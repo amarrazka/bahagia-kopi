@@ -11,8 +11,12 @@
             background-color: #f6f4f1;
         }
         .sidebar {
-            min-height: 100vh;
             background-color: #2c1e16;
+        }
+        @media (min-width: 768px) {
+            .sidebar {
+                min-height: 100vh;
+            }
         }
         .sidebar .nav-link {
             color: rgba(255, 255, 255, 0.78);

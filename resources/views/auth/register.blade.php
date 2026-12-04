@@ -3,59 +3,69 @@
 @section('title', 'Daftar Staff — Bahagia Kopi')
 
 @section('content')
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card border-0 shadow-sm rounded-4 p-4">
-                <div class="text-center mb-4">
-                    <i class="bi bi-person-plus-fill text-kopi fs-1"></i>
-                    <h3 class="fw-bold mt-2">Registrasi Akun Staff</h3>
-                    <p class="text-muted small">Buat akun untuk mengakses dashboard pengelolaan Bahagia Kopi.</p>
+<section class="min-h-[calc(100vh-160px)] flex items-center justify-center py-12 px-4 sm:px-6">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-3xl shadow-xl border border-pink/25 p-7 sm:p-9">
+            <div class="text-center mb-7">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-latte text-pink-dark text-2xl mb-3 shadow-sm">
+                    <i class="bi bi-person-plus-fill"></i>
                 </div>
-
-                <form method="POST" action="{{ route('register.store') }}">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Nama Lengkap</label>
-                        <input type="text" id="name" name="name" value="{{ old('name') }}"
-                               class="form-control @error('name') is-invalid @enderror" required>
-                        @error('name')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}"
-                               class="form-control @error('email') is-invalid @enderror" required>
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" id="password" name="password"
-                               class="form-control @error('password') is-invalid @enderror" required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="password_confirmation" class="form-label">Konfirmasi Password</label>
-                        <input type="password" id="password_confirmation" name="password_confirmation"
-                               class="form-control" required>
-                    </div>
-
-                    <button type="submit" class="btn btn-kopi w-100 fw-semibold py-2">Daftar Sekarang</button>
-                </form>
-
-                <div class="text-center mt-3 small">
-                    Sudah punya akun? <a href="{{ route('login') }}" class="text-kopi fw-semibold">Login di sini</a>
-                </div>
+                <h1 class="text-2xl font-extrabold text-ink tracking-tight">Registrasi Akun Staff</h1>
+                <p class="text-sm text-muted mt-1">Buat akun untuk mengakses dashboard pengelolaan Bahagia Kopi.</p>
             </div>
+
+            <form method="POST" action="{{ route('register.store') }}" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label for="name" class="block text-sm font-semibold text-ink mb-1.5">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required autofocus
+                           placeholder="Nama lengkap"
+                           class="w-full rounded-xl border px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition @error('name') border-rose-500 @else border-pink/30 @enderror">
+                    @error('name')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-ink mb-1.5">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required
+                           placeholder="nama@bahagiakopi.id"
+                           class="w-full rounded-xl border px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition @error('email') border-rose-500 @else border-pink/30 @enderror">
+                    @error('email')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-ink mb-1.5">Password</label>
+                    <input type="password" id="password" name="password" required
+                           placeholder="Minimal 8 karakter"
+                           class="w-full rounded-xl border px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition @error('password') border-rose-500 @else border-pink/30 @enderror">
+                    @error('password')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="password_confirmation" class="block text-sm font-semibold text-ink mb-1.5">Konfirmasi Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" required
+                           placeholder="Ulangi password"
+                           class="w-full rounded-xl border border-pink/30 px-4 py-2.5 text-sm text-ink bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink focus:border-pink-dark transition">
+                </div>
+
+                <button type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-espresso hover:bg-pink-dark text-white font-semibold text-sm py-3 px-4 shadow-md transition cursor-pointer mt-2">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Daftar Sekarang</span>
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-muted mt-5">
+                Sudah punya akun?
+                <a href="{{ route('login') }}" class="font-semibold text-pink-dark hover:underline">Login di sini</a>
+            </p>
         </div>
     </div>
-</div>
+</section>
 @endsection
